@@ -1,0 +1,27 @@
+@mixin transition($properties: all, $duration: 0.2s, $timing: ease) {
+  transition: $properties $duration $timing;
+}
+
+@mixin flex-center($justify: center, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin section-padding {
+  padding: 100px 80px;
+}
+
+@mixin fluid-type($min, $preferred, $max) {
+  font-size: clamp($min, $preferred, $max);
+}
+
+@function breakpoint($size) {
+  @return map-get($breakpoints, $size);
+}
+
+@mixin respond($size) {
+  @media (max-width: breakpoint($size)) {
+    @content;
+  }
+}

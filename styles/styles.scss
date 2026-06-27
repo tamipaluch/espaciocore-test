@@ -1,0 +1,1562 @@
+@import 'variables';
+@import 'mixins';
+@import 'placeholders';
+@import 'base';
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(250, 247, 242, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  @include transition(padding, 0.3s);
+
+  &__logo {
+    font-family: $font-brand;
+    text-transform: uppercase;
+    color: #4A4845;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    .logo-wordmark {
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-espacio {
+      font-weight: 200;
+    }
+
+    .logo-core {
+      font-weight: 600;
+    }
+
+    .logo-tagline {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      font-weight: 300;
+      color: $text-soft;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+
+    a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: $text;
+      @include transition(color);
+
+      &:hover {
+        color: $terracotta;
+      }
+    }
+
+    .dropdown {
+      position: relative;
+
+      &:hover .dropdown__menu,
+      &.is-open .dropdown__menu {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+  }
+
+  &__toggle-input {
+    display: none;
+  }
+
+  &__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 101;
+
+    span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: $text;
+      border-radius: 2px;
+      @include transition(transform, 0.3s);
+    }
+  }
+
+  &__overlay {
+    display: none;
+  }
+
+  @include respond(lg) {
+    padding: 16px 20px;
+    backdrop-filter: none;
+
+    &__hamburger {
+      display: flex;
+    }
+
+    &__links {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      max-width: 85vw;
+      background: $cream;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 80px 32px 40px;
+      gap: 0;
+      transform: translateX(100%);
+      @include transition(transform, 0.3s);
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+      z-index: 100;
+
+      li {
+        width: 100%;
+        list-style: none;
+      }
+
+      a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid $beige;
+        width: 100%;
+
+        &:hover {
+          color: $text;
+        }
+      }
+
+      .nav__cta {
+        margin-top: 16px;
+        text-align: center;
+        border-bottom: none;
+        padding: 12px 24px;
+
+        &:hover {
+          background: $terracotta !important;
+        }
+      }
+
+      .dropdown .dropdown__menu,
+      .dropdown:hover .dropdown__menu,
+      .dropdown.is-open .dropdown__menu {
+        position: static;
+        transform: none;
+        opacity: 1;
+        pointer-events: all;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        min-width: 0;
+        background: transparent;
+
+        a {
+          padding-left: 20px;
+          font-size: 0.75rem;
+          border-bottom: 1px solid rgba($beige, 0.5);
+
+          &:hover {
+            background: transparent;
+            color: $text;
+          }
+        }
+      }
+    }
+
+    &__overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      @include transition(opacity, 0.3s);
+    }
+
+    &__toggle-input:checked ~ .nav__links {
+      transform: translateX(0);
+    }
+
+    &__toggle-input:checked ~ .nav__overlay {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    &__toggle-input:checked ~ .nav__hamburger {
+      span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      span:nth-child(2) {
+        opacity: 0;
+      }
+      span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+  }
+}
+
+.dropdown__menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: $white;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 8px;
+  padding: 12px 0;
+  min-width: 180px;
+  opacity: 0;
+  pointer-events: none;
+  @include transition();
+  box-shadow: $shadow-soft;
+
+  li {
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 8px 20px;
+    font-family: $font-sans;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: $text;
+    @include transition(background, 0.15s);
+
+    &:hover {
+      background: $cream;
+      color: $terracotta;
+    }
+  }
+}
+
+@keyframes subtle-glow {
+  0%, 100% { background: $terracotta; }
+  50% { background: lighten($terracotta, 8%); }
+}
+
+.nav__cta {
+  @extend %button-base;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  padding: 10px 22px;
+  background: $terracotta;
+  color: $white !important;
+  border-radius: $radius-rounded;
+  animation: subtle-glow 4s ease-in-out infinite;
+
+  &:hover {
+    background: $terracotta-dark !important;
+    color: $white !important;
+    animation: none;
+  }
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 70px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+
+    @include respond(md) {
+      padding: 60px 40px;
+      align-items: center;
+      text-align: center;
+    }
+    @include respond(sm) { padding: 48px 20px; }
+  }
+
+  &__eyebrow {
+    display: block;
+    font-family: $font-sans;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $terracotta;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-heading;
+    line-height: 1.2;
+    @include fluid-type(2.8rem, 4vw, 4rem);
+    font-weight: 400;
+    color: $text;
+    margin-bottom: 24px;
+
+    em {
+      font-style: italic;
+      color: $terracotta;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.05rem;
+    color: $text-soft;
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    @include respond(md) {
+      justify-content: center;
+    }
+    @include respond(sm) {
+      flex-direction: column;
+
+      .btn { width: 100%; text-align: center; }
+    }
+  }
+
+  &__image {
+    position: relative;
+    overflow: hidden;
+
+    @include respond(md) {
+      height: 50vh;
+      min-height: 300px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, $cream 0%, transparent 20%);
+      pointer-events: none;
+
+      @include respond(md) {
+        background: linear-gradient(to bottom, $cream 0%, transparent 20%);
+      }
+    }
+  }
+}
+
+.btn {
+  @extend %button-base;
+}
+
+.btn--primary {
+  @extend %button-base;
+  background: $terracotta;
+  color: $white;
+
+  &:hover {
+    background: $terracotta-dark;
+  }
+
+  @include respond(md) {
+    &:hover { background: $terracotta; }
+  }
+}
+
+.btn--outline {
+  @extend %button-base;
+  background: transparent;
+  color: $text;
+  border: 1.5px solid $beige-dark;
+
+  &:hover {
+    border-color: $terracotta;
+    color: $terracotta;
+  }
+
+  @include respond(md) {
+    &:hover {
+      border-color: $beige-dark;
+      color: $text;
+    }
+  }
+}
+
+.btn--white {
+  @extend %button-base;
+  background: $white;
+  color: $green;
+
+  &:hover {
+    background: $beige;
+  }
+
+  @include respond(md) {
+    &:hover { background: $white; }
+  }
+}
+
+.btn--outline-white {
+  @extend %button-base;
+  background: transparent;
+  color: $white;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+
+  &:hover {
+    border-color: $white;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  @include respond(md) {
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: transparent;
+    }
+  }
+}
+
+.intro-strip {
+  background: $green;
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+
+  @include respond(md) {
+    flex-direction: column;
+    padding: 48px 40px;
+    gap: 32px;
+    text-align: center;
+  }
+  @include respond(sm) {
+    padding: 40px 20px;
+  }
+
+  &__quote {
+    font-family: $font-heading;
+    @include fluid-type(1.4rem, 2vw, 1.8rem);
+    font-style: italic;
+    color: $white;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  &__text {
+    flex: 1;
+    font-size: 0.95rem;
+    color: rgba($white, 0.75);
+    line-height: 1.8;
+    border-left: 2px solid rgba($white, 0.2);
+    padding-left: 40px;
+
+    @include respond(md) {
+      border-left: none;
+      border-top: 2px solid rgba($white, 0.2);
+      padding-left: 0;
+      padding-top: 32px;
+    }
+  }
+}
+
+.treatments__grid,
+.workshops,
+.benefits__grid,
+.testimonials__grid,
+.values-grid,
+.learn-grid,
+.curriculum-grid,
+.pricing-grid,
+.contact-cards,
+.contact-info,
+.symptom-grid,
+.contact-form__row {
+  display: grid;
+  gap: 28px;
+}
+
+.treatments__grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.treatment-card {
+  @extend %card-base;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-strong;
+  }
+
+  @include respond(md) {
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  &__image {
+    height: 240px;
+    overflow: hidden;
+
+    img {
+      height: 100%;
+      object-fit: cover;
+      @include transition(transform, 0.4s);
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+
+    @include respond(md) {
+      &:hover img { transform: none; }
+    }
+  }
+
+  &__body {
+    padding: 28px 28px 32px;
+  }
+
+  &__title {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  &__text {
+    font-size: 0.88rem;
+    color: $text-soft;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  &__link {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: $terracotta;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    @include transition(gap);
+  }
+}
+
+.workshops {
+  grid-template-columns: 1fr 1fr;
+
+  @include respond(sm) { grid-template-columns: 1fr; }
+
+  .workshop-card {
+    border-radius: $radius;
+    overflow: hidden;
+    position: relative;
+    height: 420px;
+
+    @include respond(sm) { height: 320px; }
+
+    &--featured {
+      grid-row: span 2;
+      height: 100%;
+      min-height: 500px;
+
+      @include respond(sm) {
+        grid-row: span 1;
+        min-height: 380px;
+      }
+    }
+
+    &__image {
+      position: absolute;
+      inset: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        @include transition(transform, 0.4s);
+      }
+    }
+
+    &:hover .workshop-card__image img {
+      transform: scale(1.04);
+    }
+
+    @include respond(md) {
+      &:hover .workshop-card__image img { transform: none; }
+    }
+
+    &__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(42, 37, 32, 0.85) 0%, rgba(42, 37, 32, 0.2) 50%, transparent 100%);
+    }
+
+    &__body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 36px;
+      color: $white;
+    }
+
+    &__tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    &__title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    &__text {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: $white;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      padding-bottom: 2px;
+      @include transition(border-color);
+    }
+  }
+}
+
+.benefits {
+  text-align: center;
+
+  &__grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+
+    @include respond(md) { grid-template-columns: repeat(3, 1fr); }
+    @include respond(sm) { grid-template-columns: repeat(2, 1fr); }
+  }
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  &__icon {
+    width: 60px;
+    height: 60px;
+    background: $beige;
+    border-radius: 50%;
+    @include flex-center();
+    font-size: 1.4rem;
+  }
+
+  &__text {
+    font-size: 0.88rem;
+    color: $text-soft;
+    text-align: center;
+    line-height: 1.5;
+  }
+}
+
+.testimonials {
+  text-align: center;
+
+  &__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+}
+
+.testimonial-card {
+  @extend %card-base;
+  padding: 32px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__stars {
+    color: $terracotta;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  &__text {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: $text-soft;
+    line-height: 1.75;
+    flex: 1;
+  }
+
+  &__author {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: $text;
+  }
+}
+
+.cta-section {
+  background: $green;
+  @include section-padding;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  @include respond(md) { padding: 60px 40px; }
+  @include respond(sm) { padding: 48px 20px; }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%;
+  }
+
+  &::before {
+    top: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+  }
+
+  &::after {
+    bottom: -100px;
+    left: -60px;
+    width: 320px;
+    height: 320px;
+  }
+
+  &__eyebrow {
+    color: $beige-dark;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    @include fluid-type(2rem, 3vw, 3rem);
+    color: $white;
+    font-weight: 400;
+    margin-bottom: 20px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+
+    em {
+      font-style: italic;
+      color: $beige-dark;
+    }
+  }
+
+  &__text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.65);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.75;
+  }
+}
+
+.footer {
+  background: $text;
+  padding: 70px 80px 40px;
+  color: rgba(255, 255, 255, 0.6);
+
+  @include respond(md) { padding: 48px 40px 32px; }
+  @include respond(sm) { padding: 40px 20px 24px; }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 32px;
+
+    @include respond(md) { grid-template-columns: 1fr 1fr; gap: 40px; }
+    @include respond(sm) { grid-template-columns: 1fr; }
+  }
+
+  &__brand-name {
+    font-family: $font-brand;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $white;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+
+    .logo-espacio {
+      font-weight: 200;
+    }
+
+    .logo-core {
+      font-weight: 600;
+    }
+  }
+
+  &__brand-tagline {
+    font-family: $font-brand;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 20px;
+  }
+
+  &__brand-text {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    max-width: 260px;
+  }
+
+  &__social {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  &__social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    @include flex-center();
+    color: rgba(255, 255, 255, 0.6);
+    @include transition();
+
+    &:hover {
+      border-color: $white;
+      color: $white;
+    }
+  }
+
+  &__col-title {
+    letter-spacing: 0.2em;
+    color: $white;
+    margin-bottom: 20px;
+  }
+
+  &__links {
+    @extend %list-reset;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+      @include transition(color);
+
+      &:hover {
+        color: $white;
+      }
+    }
+  }
+
+  &__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  &__contact-icon {
+    font-size: 0.85rem;
+    color: $terracotta;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+
+    @include respond(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+}
+
+.divider {
+  width: 48px;
+  height: 2px;
+  background: $terracotta;
+  margin-bottom: 32px;
+}
+
+.page-hero {
+  background: $cream;
+  padding: 160px 80px 100px;
+  border-bottom: 1px solid $beige;
+  text-align: center;
+
+  @include respond(md) { padding: 120px 40px 60px; }
+  @include respond(sm) { padding: 100px 20px 48px; }
+
+  &__eyebrow {
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 400;
+    color: $text;
+    max-width: 640px;
+    line-height: 1.2;
+    margin: 0 auto 24px;
+
+    em {
+      font-style: italic;
+      color: $terracotta;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.05rem;
+    color: $text-soft;
+    max-width: 560px;
+    line-height: 1.75;
+    margin: 0 auto;
+  }
+}
+
+.team-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  margin: 56px auto 0;
+  max-width: none;
+}
+
+.team-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 56px;
+  align-items: start;
+
+  @include respond(md) {
+    grid-template-columns: 240px 1fr;
+    gap: 36px;
+  }
+  @include respond(sm) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  &__photo {
+    border-radius: $radius;
+    overflow: hidden;
+    height: 400px;
+    background: $beige;
+    flex-shrink: 0;
+
+    @include respond(md) { height: 320px; }
+    @include respond(sm) { height: 280px; }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+
+      @include respond(sm) { object-position: center 40%; }
+    }
+  }
+
+  &__photo--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-soft;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__role {
+    letter-spacing: 0.25em;
+    margin-bottom: 10px;
+  }
+
+  &__name {
+    font-family: $font-heading;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: $text;
+    margin-bottom: 16px;
+  }
+
+  &__bio {
+    font-size: 1.1rem;
+    color: $text-soft;
+    line-height: 1.85;
+  }
+}
+
+.values-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.value-card {
+  background: $white;
+  border-radius: $radius;
+  padding: 36px;
+  border-left: 3px solid $terracotta;
+
+  &__title {
+    font-family: $font-heading;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: $text;
+    margin-bottom: 12px;
+  }
+
+  &__text {
+    font-size: 0.88rem;
+    color: $text-soft;
+    line-height: 1.75;
+  }
+}
+
+.taller-hero__tag {
+  display: inline-block;
+  font-family: $font-sans;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+  background: $beige;
+  color: $terracotta;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+}
+
+.symptom-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 48px;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: $cream;
+  border-radius: 12px;
+  padding: 20px 24px;
+
+  &__icon {
+    font-size: 1.1rem;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    font-size: 0.92rem;
+    color: $text;
+    line-height: 1.6;
+  }
+}
+
+.learn-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.learn-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  background: $white;
+  border-radius: $radius;
+
+  &__check {
+    width: 36px;
+    height: 36px;
+    background: $beige;
+    border-radius: 50%;
+    @include flex-center();
+    color: $terracotta;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    font-size: 0.93rem;
+    color: $text;
+    line-height: 1.65;
+  }
+}
+
+.curriculum-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 56px;
+}
+
+.curriculum-block {
+  background: $cream;
+  border-radius: $radius;
+  padding: 36px;
+
+  &__label {
+    font-family: $font-sans;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: $terracotta;
+    margin-bottom: 8px;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: $text;
+    margin-bottom: 24px;
+  }
+}
+
+.curriculum-list {
+  @extend %list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    font-size: 0.88rem;
+    color: $text-soft;
+    line-height: 1.55;
+    padding-left: 18px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: $terracotta;
+      font-size: 1.2rem;
+      line-height: 1;
+      top: 1px;
+    }
+  }
+}
+
+.lifetime-note {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: $text-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  strong {
+    color: $text;
+  }
+}
+
+.pricing-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 56px;
+}
+
+.pricing-card {
+  @extend %card-base;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include respond(sm) { padding: 28px; }
+
+  &--solo {
+    background: $beige;
+  }
+
+  &--kit {
+    background: $green;
+    color: $white;
+  }
+
+  &__tag {
+    display: inline-block;
+    font-size: 0.63rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+
+  &--solo .pricing-card__tag {
+    background: $beige-dark;
+    color: $terracotta;
+  }
+
+  &--kit .pricing-card__tag {
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  &__name {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  &--kit .pricing-card__name {
+    color: $white;
+  }
+
+  &__description {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: $text-soft;
+  }
+
+  &--kit .pricing-card__description {
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__original {
+    font-size: 1.05rem;
+    text-decoration: line-through;
+    color: $text-soft;
+  }
+
+  &--kit .pricing-card__original {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  &__current {
+    font-family: $font-heading;
+    font-size: 2.6rem;
+    font-weight: 400;
+    color: $text;
+    line-height: 1;
+  }
+
+  &--kit .pricing-card__current {
+    color: $white;
+  }
+
+  &__badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: $terracotta;
+    color: $white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    align-self: center;
+  }
+
+  &__methods {
+    font-size: 0.82rem;
+    color: $text-soft;
+    line-height: 1.7;
+  }
+
+  &--kit .pricing-card__methods {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &__divider {
+    height: 1px;
+    background: $beige-dark;
+  }
+
+  &--kit .pricing-card__divider {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  &__includes {
+    @extend %list-reset;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__includes li {
+    font-size: 0.9rem;
+    color: $text-soft;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  &--kit .pricing-card__includes li {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  &__includes li::before {
+    content: '✓';
+    color: $terracotta;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &--kit .pricing-card__includes li::before {
+    color: $beige-dark;
+  }
+}
+
+.contact-hero {
+  padding-bottom: 120px;
+
+  @include respond(md) { padding-bottom: 60px; }
+}
+
+.contact-cards {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-card {
+  @extend %card-base;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+
+  &--alt {
+    background: $beige;
+  }
+
+  &__icon {
+    font-size: 2rem;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: $text;
+  }
+
+  &__text {
+    font-size: 0.9rem;
+    color: $text-soft;
+    line-height: 1.75;
+    flex: 1;
+  }
+}
+
+.contact-form {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-form__row {
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-form__label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text;
+}
+
+.contact-form__input,
+.contact-form__textarea {
+  font-family: $font-sans;
+  font-size: 0.95rem;
+  color: $text;
+  background: $cream;
+  border: 1.5px solid $beige-dark;
+  border-radius: 10px;
+  padding: 14px 18px;
+  outline: none;
+  @include transition(border-color);
+  width: 100%;
+}
+
+.contact-form__input:focus {
+  border-color: $terracotta;
+}
+
+.contact-form__textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+.contact-info {
+  grid-template-columns: 1fr 2fr;
+  gap: 56px;
+  margin-top: 48px;
+  align-items: center;
+}
+
+.contact-info__details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.contact-info__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact-info__icon {
+  font-size: 1.2rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.contact-info__label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $terracotta;
+  margin-bottom: 4px;
+}
+
+.contact-info__value {
+  font-size: 0.95rem;
+  color: $text;
+  line-height: 1.6;
+  margin-bottom: 4px;
+
+  a {
+    color: $text;
+    @include transition(color);
+
+    &:hover {
+      color: $terracotta;
+    }
+  }
+}
+
+.treatments__grid,
+.testimonials__grid,
+.learn-grid,
+.curriculum-grid {
+  @include respond(md) { grid-template-columns: repeat(2, 1fr); }
+  @include respond(sm) { grid-template-columns: 1fr; }
+}
+
+.values-grid,
+.pricing-grid,
+.contact-cards,
+.contact-form__row,
+.symptom-grid,
+.contact-info {
+  @include respond(sm) { grid-template-columns: 1fr; }
+}
+
+.contact-info__map {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 360px;
+
+  @include respond(sm) { height: 260px; }
+}
